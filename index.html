@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 I Love You 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(2px);
+        }
+
+        /* Gradient Overlay */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.4) 0%, rgba(138, 43, 226, 0.4) 50%, rgba(30, 144, 255, 0.4) 100%);
+            z-index: -1;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, rgba(255, 20, 147, 0.4) 0%, rgba(138, 43, 226, 0.4) 50%, rgba(30, 144, 255, 0.4) 100%); }
+            50% { background: linear-gradient(135deg, rgba(30, 144, 255, 0.4) 0%, rgba(255, 20, 147, 0.4) 50%, rgba(138, 43, 226, 0.4) 100%); }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            opacity: 0.3;
+            animation: float 6s infinite ease-in;
+            font-size: 30px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Slides Container */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Slide Animations */
+        .slide.fade-in {
+            animation: fadeInSlide 1s ease-in-out;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .slide.slide-left {
+            animation: slideInLeft 1s ease-in-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide.slide-right {
+            animation: slideInRight 1s ease-in-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide.zoom-in {
+            animation: zoomIn 1s ease-in-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .slide.rotate-in {
+            animation: rotateIn 1s ease-in-out;
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-180deg) scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        /* Slide Content Styling */
+        .slide-content {
+            background: rgba(20, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            max-width: 700px;
+        }
+
+        .slide h1 {
+            font-size: 4rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 105, 180, 0.5), 0 0 30px rgba(138, 43, 226, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 40px rgba(138, 43, 226, 0.6);
+            }
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.5);
+        }
+
+        .slide p {
+            font-size: 1.5rem;
+            color: #e6e6fa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .slide-emoji {
+            font-size: 5rem;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            color: #ff69b4;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: rgba(20, 20, 40, 0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #ff69b4;
+            z-index: 20;
+        }
+
+        /* Dots Navigation */
+        .dots {
+            position: fixed;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ff69b4;
+        }
+
+        .dot.active {
+            background: #ff69b4;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* Video Container */
+        .video-container {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+            border: 3px solid #ff69b4;
+            margin: 20px 0;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+
+            .slide p {
+                font-size: 1.1rem;
+            }
+
+            .slide-content {
+                padding: 30px;
+            }
+
+            .slide-emoji {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <video class="video-background" muted autoplay loop>
+        <source src="https://www.youtube.com/watch?v=4K00naoeNDE&list=RD4K00naoeNDE&start_radio=1" type="video/mp4">
+    </video>
+
+    <!-- Gradient Overlay -->
+    <div class="gradient-overlay"></div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Slides -->
+    <div class="slides-container">
+        <!-- Slide 1 -->
+        <div class="slide active fade-in">
+            <div class="slide-content">
+                <div class="slide-emoji">💕</div>
+                <h1>I LOVE YOU my  MALAK BOUTOUILII </h1>
+                <p>In a way that words can't fully describe...</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide-left">
+            <div class="slide-content">
+                <div class="slide-emoji">🌹</div>
+                <h2>You are my everything</h2>
+                <p>Every moment with you is a treasure. You make my life more beautiful than I ever imagined.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide-right">
+            <div class="slide-content">
+                <div class="slide-emoji">✨</div>
+                <h2>Your smile lights up my world</h2>
+                <p>When I see you smile, I fall in love all over again. You are my reason to smile every single day.</p>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide zoom-in">
+            <div class="slide-content">
+                <div class="slide-emoji">💫</div>
+                <h2>Forever with you</h2>
+                <p>I want to spend the rest of my life making you as happy as you make me. You are my person.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide rotate-in">
+            <div class="slide-content">
+                <h2>My Heart Belongs to You</h2>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide fade-in">
+            <div class="slide-content">
+                <h2>Will you be mine?</h2>
+                <p>Forever and Always</p>
+                <p style="font-size: 1.3rem; margin-top: 20px;">You are my greatest love story 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+    </div>
+
+    <!-- Dots Navigation -->
+    <div class="dots" id="dotsContainer"></div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button onclick="previousSlide()">← Previous</button>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const animations = ['fade-in', 'slide-left', 'slide-right', 'zoom-in', 'rotate-in', 'fade-in'];
+
+        // Create dots
+        function createDots() {
+            const dotsContainer = document.getElementById('dotsContainer');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        // Show slide
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'fade-in', 'slide-left', 'slide-right', 'zoom-in', 'rotate-in');
+                if (i === index) {
+                    slide.classList.add('active', animations[i]);
+                }
+            });
+
+            // Update counter
+            document.getElementById('currentSlide').textContent = index + 1;
+
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // Next slide
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        // Previous slide
+        function previousSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlideIndex);
+        }
+
+        // Go to specific slide
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Initialize
+        createDots();
+        createFloatingHearts();
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        // Auto-advance slides (optional - comment out to disable)
+        // setInterval(nextSlide, 6000);
+    </script>
+</body>
+</html>
